@@ -1,0 +1,29 @@
+{
+  "name": "poker-arena",
+  "version": "1.0.0",
+  "description": "Heads-Up No-Limit Texas Hold'em Arena: GPT-6.2 Astra vs Gemini 4 Neon",
+  "type": "module",
+  "scripts": {
+    "demo": "tsx src/index.ts --mode=demo",
+    "start": "tsx src/index.ts --mode=live",
+    "ui": "npm --prefix ui run dev",
+    "ui:build": "npm --prefix ui run build",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@google/genai": "^1.0.0",
+    "dotenv": "^16.4.7",
+    "openai": "^4.96.0",
+    "pokersolver": "^2.1.4",
+    "ws": "^8.18.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "@types/ws": "^8.18.1",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vitest": "^3.1.1"
+  }
+}
