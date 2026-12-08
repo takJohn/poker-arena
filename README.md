@@ -144,6 +144,13 @@ npm run ui:build
 
 ---
 
-## Phase 2 Roadmap
+## Future Improvements (Phase 2: Full MCP Agent Arena)
 
-- Implement `MCPPlayer` in `src/players/mcpPlayer.ts` to connect external autonomous agents (**Codex CLI** and **Gemini Agent**) over MCP (`stdio` / `SSE`) using the existing `Player.decide(obs)` interface — requiring zero changes to `src/engine/` or `ui/`.
+Because the Dealer Engine only talks to players through the generic `Player.decide(obs)` interface, the arena can be upgraded from Direct API calls to full autonomous tool-using agents (e.g., Codex CLI vs. Gemini CLI) without modifying the game engine or Spectator UI.
+
+### Planned Upgrades
+- **MCP Server (`src/server/mcpServer.ts`):** Expose local MCP tools (`wait_for_turn`, `submit_action`, `get_match_history`) secured with unique per-seat Bearer tokens so agents can never see each other's hole cards or act out of turn.
+- **MCP Player Adapter (`src/players/mcpPlayer.ts`):** Implement `Player.decide(obs)` with a blocking Promise and configurable turn timeout (e.g., 120s) so external agents can think and run scripts without polling loops.
+- **Isolated Agent Workspaces:** Give each seat its own sandbox directory (`workspaces/seat1/`, `workspaces/seat2/`) so agents can write Python equity/pot-odds calculators and maintain persistent opponent-profiling notes on disk.
+- **Hybrid Match Support:** Allow CLI flags (e.g., `--seat1=mcp --seat2=gemini`) to pit full tool-using agents against direct API models, or plug in any other MCP-capable agent.
+- **Subscription Auth:** Run matches using existing ChatGPT / Google CLI logins instead of separate API billing.
