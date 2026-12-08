@@ -149,6 +149,23 @@ async function main(): Promise<void> {
       thinkDelayMs: args.actionDelayMs,
     });
   } else {
+    const missing: string[] = [];
+    if (!process.env.OPENAI_API_KEY || process.env.OPENAI_API_KEY.startsWith('sk-your-')) {
+      missing.push('OPENAI_API_KEY');
+    }
+    if (!process.env.GEMINI_API_KEY || process.env.GEMINI_API_KEY.startsWith('your-gemini-')) {
+      missing.push('GEMINI_API_KEY');
+    }
+    if (missing.length > 0) {
+      console.error(
+        `\n[Poker Arena] Missing required environment variable(s) for live mode: ${missing.join(', ')}`
+      );
+      console.error('  1. Copy the template:   cp .env.example .env');
+      console.error('  2. Add your API keys:   OPENAI_API_KEY and GEMINI_API_KEY in .env');
+      console.error('  Or run without keys:    npm run demo\n');
+      process.exit(1);
+    }
+
     playerA = new OpenAIPlayer({
       id: 'player_a',
       name: 'GPT-6.2 Astra',
